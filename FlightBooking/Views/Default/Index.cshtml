@@ -1,0 +1,61 @@
+﻿
+@{
+    Layout = null;
+}
+<!doctype html>
+<html class="no-js" lang="en">
+    @await Component.InvokeAsync("_DefaultHeadComponentPartial")
+
+<body>
+    @await Component.InvokeAsync("_DefaultHeaderComponentPartial")
+    <!-- header-area-end -->
+    <!-- main-area -->
+    <main>
+        @await Component.InvokeAsync("_DefaultSliderComponentPartial")
+        <!-- slider-area -->
+    
+        <!-- slider-area-end -->
+        <!-- booking-area -->
+        @await Component.InvokeAsync("_BookingAreaComponentPartial")
+        
+        <!-- booking-area-end -->
+        <!-- features-area -->
+        @await Component.InvokeAsync("_DefaultFeatureSectionComponentPartial")
+        <!-- features-area-end -->
+        <!-- flight-offer-area -->
+        @await Component.InvokeAsync("_DefaultDestinationOfferComponentPartial")
+        
+        <!-- flight-offer-area-end -->
+        <!-- destination-area -->
+        
+        <!-- destination-area-end -->
+        <!-- fly-next-area -->
+        @await Component.InvokeAsync("_DefaultPopularDestinationOfferComponentPartial")
+        <!-- fly-next-area-end -->
+        <!-- brand-area -->
+        @await Component.InvokeAsync("_DefaultServiceComponentPartial")
+        @await Component.InvokeAsync("_DefaultFlightStatusComponentPartial")
+        @await Component.InvokeAsync("_DefaultFrequentlyAskedQuestionComponentPartial")
+        @await Component.InvokeAsync("_DefaultScriptsComponentPartial")
+        
+        
+        
+        <!-- brand-area-end -->
+        <!-- service-area -->
+       
+        <!-- service-area-end -->
+        <!-- blog-area -->
+       
+        <!-- blog-area-end -->
+
+    </main>
+    <!-- main-area-end -->
+    <!-- footer-area -->
+  
+    <!-- footer-area-end -->
+    <!-- JS here -->
+    @await Component.InvokeAsync("_DefaultScriptsComponentPartial")
+    @await Component.InvokeAsync("_DefaultFooterComponentPartial")
+
+</body>
+</html>
