@@ -1,18 +1,42 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FlightBooking.Dtos.FlightDtos;
+using FlightBooking.Entities;
+using FlightBooking.Services.FlightServices;
+using Microsoft.AspNetCore.Mvc;
 
 namespace FlightBooking.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class FlightsController : Controller
     {
-        public IActionResult FlightList()
+
+        private readonly IFlightService _flightServices;
+
+        public FlightsController(IFlightService flightServices)
         {
-            return View();
+            _flightServices = flightServices;
+        }
+
+        public async Task<IActionResult> FlightList()
+        {
+            var values = await _flightServices.GetAllFlightsAsync();
+            return View(values);
         }
         [HttpGet]
         public IActionResult CreateFlight()
         {
             return View();
         }
+        [HttpPost]
+
+        public async Task<IActionResult> CreateFlight(CreateFlightDto createFlightDto)
+        {
+
+            await _flightServices.CreateFlightAsync(createFlightDto);
+
+            return RedirectToAction("FlightList");
+
+        }
+
+
     }
 }
