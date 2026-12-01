@@ -1024,6 +1024,31 @@
         color: #DC2626;
     }
 
+    /* Form içindeki menü butonu (ör. Çıkış Yap) linklerle aynı görünür */
+    .dropdown-menu-custom .dd-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: none;
+        font: inherit;
+        font-size: 13.5px;
+        color: var(--gray-700);
+        text-align: left;
+        cursor: pointer;
+    }
+
+        .dropdown-menu-custom .dd-btn:hover {
+            background: var(--gray-50);
+        }
+
+        .dropdown-menu-custom .dd-btn.danger {
+            color: #DC2626;
+        }
+
         .dropdown-menu-custom a.danger:hover {
             background: rgba(239,68,68,.06);
         }

@@ -1,11 +1,13 @@
 ﻿using FlightBooking.Dtos.FlightDtos;
 using FlightBooking.Entities;
 using FlightBooking.Services.FlightServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FlightBooking.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize]
     public class FlightsController : Controller
     {
 
@@ -27,7 +29,7 @@ namespace FlightBooking.Areas.Admin.Controllers
             return View();
         }
         [HttpPost]
-
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateFlight(CreateFlightDto createFlightDto)
         {
 

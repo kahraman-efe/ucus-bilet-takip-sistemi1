@@ -46,10 +46,14 @@
     <!-- User -->
     <div class="dd-wrapper">
         <button class="user-pill" onclick="toggleDD('user-dd')">
-            <div class="user-avatar">AK</div>
+            @{
+                var adminName = User.Identity?.Name ?? "Admin";
+                var initials = adminName.Length >= 2 ? adminName.Substring(0, 2).ToUpperInvariant() : adminName.ToUpperInvariant();
+            }
+            <div class="user-avatar">@initials</div>
             <div class="user-info">
-                <span class="user-name">Ahmet Kaya</span>
-                <span class="user-role">Süper Admin</span>
+                <span class="user-name">@adminName</span>
+                <span class="user-role">Admin</span>
             </div>
             <i class="bi bi-chevron-down" style="font-size:11px;color:var(--gray-500);margin-left:4px;"></i>
         </button>
@@ -58,7 +62,11 @@
             <a href="#" onclick="return false;"><i class="bi bi-shield-lock-fill"></i>Güvenlik</a>
             <a href="#" onclick="return false;"><i class="bi bi-gear-fill"></i>Ayarlar</a>
             <div class="divider"></div>
-            <a href="#" onclick="return false;" class="danger"><i class="bi bi-box-arrow-right"></i>Çıkış Yap</a>
+            <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post" style="margin:0;">
+                <button type="submit" class="dd-btn danger">
+                    <i class="bi bi-box-arrow-right"></i>Çıkış Yap
+                </button>
+            </form>
         </div>
     </div>
 
