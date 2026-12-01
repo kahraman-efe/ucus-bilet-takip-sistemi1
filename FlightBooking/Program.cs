@@ -38,16 +38,14 @@ app.UseRouting();
 
 app.UseAuthorization();
 
+// Area rotası genel rotadan ÖNCE tanımlanmalı; aksi halde admin linkleri
+// "/Flights/FlightList?area=Admin" gibi hatalı üretilir.
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapControllerRoute(
-      name: "areas",
-      pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
-    );
-});
 
 app.Run();
