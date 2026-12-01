@@ -19,6 +19,7 @@
 
 - 🛫 **Uçuş listeleme**: kalkış/varış havalimanı, saat, süre, koltuk ve fiyat bilgileri
 - 🛠️ **Admin paneli** (`/Admin`): yeni uçuş ekleme ve uçuş listesini yönetme
+- 🔐 **Admin girişi**: çerez tabanlı kimlik doğrulama, hash'lenmiş şifre, CSRF koruması ve giriş denemesi sınırı
 - 🗄️ **MongoDB** ile NoSQL veri saklama
 - 🔁 **DTO + AutoMapper** ile entity–view model dönüşümleri
 - ✅ **FluentValidation** ile form doğrulama
@@ -71,14 +72,41 @@ Bağlantı ayarları `appsettings.json` içindeki `DatabaseSettingsKey` bölüm�
 "FlightCollectionName": "Flights"
 ~~~
 
+### 🔐 Admin girişi
+
+Admin paneli şifre ile korunur. Şifre hiçbir yerde düz metin olarak tutulmaz; sadece hash'i saklanır.
+Şifre ayarlanmadan admin girişi kapalıdır (varsayılan şifre yoktur).
+
+1. Şifrenin hash'ini üret:
+
+   ~~~bash
+   dotnet run -- hash-password "GucluBirSifre!"
+   ~~~
+
+2. Çıkan değeri **repoya girmeyecek** şekilde kaydet (user-secrets, sadece senin bilgisayarında durur):
+
+   ~~~bash
+   dotnet user-secrets set "AdminAuth:Username" "admin"
+   dotnet user-secrets set "AdminAuth:PasswordHash" "<üretilen-hash>"
+   ~~~
+
+   Sunucuda çalıştırırken ortam değişkeni kullan: `AdminAuth__Username`, `AdminAuth__PasswordHash`.
+
+Güvenlik önlemleri:
+- Şifreler ASP.NET Core `PasswordHasher` (PBKDF2) ile doğrulanır
+- Oturum çerezi `HttpOnly`, `Secure` ve `SameSite=Strict`
+- Tüm formlarda CSRF (anti-forgery) koruması
+- IP başına dakikada en fazla 5 giriş denemesi
+- Giriş sonrası yönlendirmede açık yönlendirme (open redirect) koruması
+
 Uygulama açıldıktan sonra:
 - 🌐 Kullanıcı arayüzü → `https://localhost:xxxx/`
-- 🛠️ Admin paneli → `https://localhost:xxxx/Admin/Flights/FlightList`
+- 🛠️ Admin paneli → `https://localhost:xxxx/Admin/Flights/FlightList` (giriş: `/Admin/Account/Login`)
 
 ## 🗺️ Yol Haritası
 
 - [ ] Bilet satın alma / rezervasyon akışı
-- [ ] Admin girişi için kimlik doğrulama
+- [x] Admin girişi için kimlik doğrulama
 - [ ] Uçuş arama ve filtreleme
 - [ ] Docker ile MongoDB + uygulama kurulumu
 
